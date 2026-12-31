@@ -6,7 +6,14 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
+        hostname: "api-v2.encore.moe",
+        port: "",
+        pathname: "/resource/**",
+      },
+      {
+        protocol: "https",
         hostname: "api.encore.moe",
+        port: "",
         pathname: "/resource/**",
       },
     ],

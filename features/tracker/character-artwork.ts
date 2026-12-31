@@ -2,6 +2,9 @@ import { z } from "zod";
 
 import { CHARACTER_API } from "./constants";
 
+const imageOrigin = "https://api-v2.encore.moe";
+const allowedImageOrigins = new Set([imageOrigin, "https://api.encore.moe"]);
+
 const artworkSchema = z.object({
   RolePortrait: z.string().catch(""),
   FormationRoleCard: z.string().catch(""),
@@ -22,13 +25,13 @@ export function getCharacterArtworkUrl(detail: unknown): string | null {
 
   for (const source of [parsed.data.FormationRoleCard, parsed.data.RolePortrait]) {
     const normalized = source.startsWith("/Game/")
-      ? `https://api.encore.moe/resource/Data${source}`
+      ? `${imageOrigin}/resource/Data${source}`
       : source;
 
     try {
       const url = new URL(normalized);
 
-      if (url.origin === "https://api.encore.moe" && url.pathname.startsWith("/resource/")) {
+      if (allowedImageOrigins.has(url.origin) && url.pathname.startsWith("/resource/")) {
         return url.href;
       }
     } catch {

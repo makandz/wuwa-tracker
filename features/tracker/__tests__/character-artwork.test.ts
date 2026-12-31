@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
+import nextConfig from "../../../next.config";
 import { getCharacterArtworkUrl } from "../character-artwork";
 
 const portrait = "https://api.encore.moe/resource/portrait.webp";
@@ -13,13 +14,26 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+test.each(["api-v2.encore.moe", "api.encore.moe"])(
+  "accepts artwork from %s in both the tracker and Next.js",
+  (hostname) => {
+    const url = `https://${hostname}/resource/Data/Game/Aki/formation.webp`;
+
+    expect(getCharacterArtworkUrl({ FormationRoleCard: url })).toBe(url);
+    expect(getCharacterArtworkUrl({ RolePortrait: url })).toBe(url);
+    expect(nextConfig.images?.remotePatterns).toContainEqual(
+      expect.objectContaining({ protocol: "https", hostname, pathname: "/resource/**" }),
+    );
+  },
+);
+
 test("prefers formation artwork and ignores unrelated character detail fields", () => {
   expect(getCharacterArtworkUrl({ RolePortrait: portrait, FormationRoleCard: formation, Name: { Content: "Hsin" } })).toBe(formation);
 });
 
 test("falls back to the full portrait and normalizes game asset paths", () => {
   expect(getCharacterArtworkUrl({ FormationRoleCard: "", RolePortrait: portrait })).toBe(portrait);
-  expect(getCharacterArtworkUrl({ FormationRoleCard: "/Game/Aki/formation.webp" })).toBe("https://api.encore.moe/resource/Data/Game/Aki/formation.webp");
+  expect(getCharacterArtworkUrl({ FormationRoleCard: "/Game/Aki/formation.webp" })).toBe("https://api-v2.encore.moe/resource/Data/Game/Aki/formation.webp");
   expect(getCharacterArtworkUrl({ FormationRoleCard: 123, RolePortrait: portrait })).toBe(portrait);
 });
 
@@ -27,6 +41,8 @@ test("rejects missing artwork, malformed responses, and unsupported image hosts"
   expect(getCharacterArtworkUrl(null)).toBeNull();
   expect(getCharacterArtworkUrl([])).toBeNull();
   expect(getCharacterArtworkUrl({})).toBeNull();
+  expect(getCharacterArtworkUrl({ RolePortrait: "http://api-v2.encore.moe/resource/a.webp" })).toBeNull();
+  expect(getCharacterArtworkUrl({ RolePortrait: "https://api-v2.encore.moe/api/a.webp" })).toBeNull();
   expect(getCharacterArtworkUrl({ RolePortrait: "javascript:alert(1)" })).toBeNull();
   expect(getCharacterArtworkUrl({ RolePortrait: "https://example.com/portrait.webp" })).toBeNull();
   expect(getCharacterArtworkUrl({ RolePortrait: "https://api.encore.moe/not-an-asset" })).toBeNull();
