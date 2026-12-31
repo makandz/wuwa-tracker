@@ -20,7 +20,6 @@ beforeEach(() => {
   vi.mocked(usePersistedTrackerState).mockReturnValue({
     characters: [],
     weaponInventory: [],
-    matrixTeams: [],
     welcomeSeen: false,
     backupNoticeAcknowledgedAt: 0,
     storageLoaded: true,
@@ -32,7 +31,7 @@ beforeEach(() => {
     setWeaponCount: vi.fn(),
     replaceAllData: vi.fn(),
     clearTrackerData: vi.fn(),
-    updateMatrixTeams: vi.fn(),
+    exportBackup: vi.fn(),
     updatePreferences: vi.fn(),
     reloadStoredTrackerData: vi.fn(),
   });

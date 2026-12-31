@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 
 import { getAssignmentCounts } from "@/features/tracker/domain";
 import {
-  exportTrackerData,
   parseImportedTrackerData,
   type TrackerStorageStatus,
 } from "@/features/tracker/storage";
@@ -14,7 +13,7 @@ import { StorageStatusNotice } from "@/features/tracker/components/storage-statu
 import { TextButton } from "@/features/tracker/components/ui";
 import { hasTrackerData } from "@/features/tracker/route-helpers";
 import { useTrackerData } from "@/features/tracker/tracker-provider";
-import type { MatrixTeam, TrackedCharacter, WeaponInventoryItem } from "@/features/tracker/types";
+import type { TrackedCharacter, WeaponInventoryItem } from "@/features/tracker/types";
 
 /**
  * Renders import, export, and local data management.
@@ -25,19 +24,17 @@ export default function SettingsPage() {
   const {
     characters,
     weaponInventory,
-    matrixTeams,
+    exportBackup,
     clearTrackerData,
     replaceAllData,
     storageStatus,
     storageVersion,
-    updatePreferences,
-    welcomeSeen,
   } = useTrackerData();
   const importRef = useRef<HTMLInputElement | null>(null);
   const assignmentCounts = useMemo(() => getAssignmentCounts(characters), [characters]);
 
   function clearData() {
-    const noLoadedData = !hasTrackerData(characters, weaponInventory, matrixTeams);
+    const noLoadedData = !hasTrackerData(characters, weaponInventory);
 
     if (storageStatus.state !== "error" && noLoadedData) {
       return;
@@ -73,25 +70,14 @@ export default function SettingsPage() {
     }
   }
 
-  function exportSettingsBackup() {
-    const acknowledgedAt = Date.now();
-
-    exportTrackerData(characters, weaponInventory, matrixTeams, {
-      welcomeSeen,
-      backupNoticeAcknowledgedAt: acknowledgedAt,
-    });
-    updatePreferences({ backupNoticeAcknowledgedAt: acknowledgedAt });
-  }
-
   return (
     <div className="min-h-full bg-app-bg text-app-fg">
       <SettingsScreen
         assignmentCounts={assignmentCounts}
         characters={characters}
         importRef={importRef}
-        matrixTeams={matrixTeams}
         onClear={clearData}
-        onExport={exportSettingsBackup}
+        onExport={exportBackup}
         onImport={importCharacters}
         storageStatus={storageStatus}
         storageVersion={storageVersion}
@@ -104,7 +90,6 @@ export default function SettingsPage() {
 function SettingsScreen({
   characters,
   weaponInventory,
-  matrixTeams,
   storageStatus,
   storageVersion,
   assignmentCounts,
@@ -115,7 +100,6 @@ function SettingsScreen({
 }: {
   characters: TrackedCharacter[];
   weaponInventory: WeaponInventoryItem[];
-  matrixTeams: MatrixTeam[];
   storageStatus: TrackerStorageStatus;
   storageVersion: number | null;
   assignmentCounts: Record<number, number>;
@@ -126,15 +110,10 @@ function SettingsScreen({
 }) {
   const assignedWeaponCount = Object.values(assignmentCounts).filter((count) => count > 0).length;
   const totalWeaponCopies = weaponInventory.reduce((sum, item) => sum + item.count, 0);
-  const plannedMatrixSlots = matrixTeams.reduce(
-    (sum, team) => sum + team.slots.filter(Boolean).length,
-    0,
-  );
   const settingsStats = [
     { label: "Tracked", value: String(characters.length) },
     { label: "Weapon copies", value: String(totalWeaponCopies) },
     { label: "Assigned weapons", value: String(assignedWeaponCount) },
-    { label: "Matrix slots", value: String(plannedMatrixSlots) },
     {
       label: "Storage",
       title: TRACKER_DOCUMENT_STORAGE_KEY,
@@ -175,7 +154,7 @@ function SettingsScreen({
           <div className="rounded-md border border-app-border/80 bg-app-bg p-4">
             <h3 className="text-sm font-semibold text-app-fg">Export</h3>
             <p className="mt-1 min-h-12 text-sm leading-6 text-app-muted-subtle">
-              Download your characters, weapon inventory, and matrix teams as a JSON file.
+              Download a JSON backup of your builds, weapon inventory, and settings.
             </p>
             <div className="mt-4">
               <TextButton disabled={storageStatus.state === "error" && storageVersion === null} onClick={onExport} variant="primary">
@@ -204,7 +183,7 @@ function SettingsScreen({
           <div className="rounded-md border border-status-danger-border/80 bg-status-danger-bg/25 p-4">
             <h3 className="text-sm font-semibold text-status-danger-text">Clear</h3>
             <p className="mt-1 min-h-12 text-sm leading-6 text-app-muted-subtle">
-              Remove all locally stored characters, weapon inventory, and matrix teams.
+              Remove all tracked characters and weapons from this browser.
             </p>
             <div className="mt-4">
               <TextButton onClick={onClear} variant="danger">

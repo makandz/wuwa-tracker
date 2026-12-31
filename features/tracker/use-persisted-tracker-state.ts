@@ -6,6 +6,7 @@ import {
   DEFAULT_TRACKER_PREFERENCES,
   TrackerStorageRevisionConflictError,
   createTrackerDocument,
+  exportTrackerData,
   parseTrackerDocument,
   readStoredTrackerDocument,
   restoreStoredTrackerDocument,
@@ -23,11 +24,9 @@ import {
   replaceAllTrackerData,
   setWeaponCountData,
   updateCharacterData,
-  updateMatrixTeamsData,
   updatePreferencesData,
 } from "./tracker-data";
 import type {
-  MatrixTeam,
   TrackedCharacter,
   WeaponInventoryItem,
 } from "./types";
@@ -41,7 +40,6 @@ type TrackerData = TrackerDocument["data"];
 export function usePersistedTrackerState() {
   const [characters, setCharacters] = useState<TrackedCharacter[]>([]);
   const [weaponInventory, setWeaponInventory] = useState<WeaponInventoryItem[]>([]);
-  const [matrixTeams, setMatrixTeams] = useState<MatrixTeam[]>([]);
   const [welcomeSeen, setWelcomeSeen] = useState(
     DEFAULT_TRACKER_PREFERENCES.welcomeSeen,
   );
@@ -68,7 +66,6 @@ export function usePersistedTrackerState() {
     trackerDataRef.current = data;
     setCharacters(data.characters);
     setWeaponInventory(data.weaponInventory);
-    setMatrixTeams(data.matrixTeams);
     setWelcomeSeen(data.preferences.welcomeSeen);
     setBackupNoticeAcknowledgedAt(data.preferences.backupNoticeAcknowledgedAt);
   }
@@ -204,7 +201,7 @@ export function usePersistedTrackerState() {
           createTrackerDocument({
             characters: [],
             weaponInventory: [],
-            matrixTeams: [{ id: "team-1", slots: [null, null, null] }],
+            matrixTeams: [],
             preferences: DEFAULT_TRACKER_PREFERENCES,
           }),
           true,
@@ -303,11 +300,12 @@ export function usePersistedTrackerState() {
     );
   }
 
-  /** Updates the saved teams. */
-  function updateMatrixTeams(matrixTeams: TrackerData["matrixTeams"]) {
-    commitTrackerDataUpdate((currentData) =>
-      updateMatrixTeamsData(currentData, matrixTeams),
-    );
+  /** Export the complete save before acknowledging the backup reminder. */
+  function exportBackup() {
+    const preferences = { backupNoticeAcknowledgedAt: Date.now() };
+
+    exportTrackerData(updatePreferencesData(trackerDataRef.current, preferences));
+    updatePreferences(preferences);
   }
 
   /** Updates tracker preferences. */
@@ -337,7 +335,6 @@ export function usePersistedTrackerState() {
   return {
     characters,
     weaponInventory,
-    matrixTeams,
     welcomeSeen,
     backupNoticeAcknowledgedAt,
     createCharacter,
@@ -346,7 +343,7 @@ export function usePersistedTrackerState() {
     setWeaponCount,
     replaceAllData,
     clearTrackerData,
-    updateMatrixTeams,
+    exportBackup,
     updatePreferences,
     storageLoaded,
     storageStatus,

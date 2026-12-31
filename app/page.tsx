@@ -20,7 +20,7 @@ import {
   getDashboardCharacterCardState,
   getDashboardStats,
 } from "@/features/tracker/domain/dashboard-selectors";
-import { exportTrackerData, type TrackerStorageStatus } from "@/features/tracker/storage";
+import type { TrackerStorageStatus } from "@/features/tracker/storage";
 import { StorageStatusNotice } from "@/features/tracker/components/storage-status-notice";
 import { CharacterCardArtwork } from "@/features/tracker/components/character-card-artwork";
 import {
@@ -49,7 +49,7 @@ export default function Home() {
     catalog,
     characters,
     backupNoticeAcknowledgedAt,
-    matrixTeams,
+    exportBackup,
     storageLoaded,
     storageStatus,
     storageVersion,
@@ -100,7 +100,7 @@ export default function Home() {
 
           if (
             backupNoticeAcknowledgedAt === 0 &&
-            !hasTrackerData(characters, weaponInventory, matrixTeams)
+            !hasTrackerData(characters, weaponInventory)
           ) {
             preferences.backupNoticeAcknowledgedAt =
               Date.now() -
@@ -114,17 +114,6 @@ export default function Home() {
     );
   }
 
-  /** Exports the current data and acknowledges the backup reminder. */
-  function exportBackupFromNotice() {
-    const acknowledgedAt = Date.now();
-
-    exportTrackerData(characters, weaponInventory, matrixTeams, {
-      welcomeSeen,
-      backupNoticeAcknowledgedAt: acknowledgedAt,
-    });
-    updatePreferences({ backupNoticeAcknowledgedAt: acknowledgedAt });
-  }
-
   return (
     <div className="min-h-full bg-app-bg text-app-fg">
       <Dashboard
@@ -132,7 +121,7 @@ export default function Home() {
         catalog={catalog}
         characters={characters}
         onAdd={() => router.push("/add")}
-        onExportBackup={exportBackupFromNotice}
+        onExportBackup={exportBackup}
         onInventory={() => router.push("/inventory")}
         onOpen={(id) => {
           const character = characters.find((item) => item.id === id);
@@ -493,10 +482,6 @@ const workflowSteps = [
     title: "Compare builds",
     description: "Track up to three echo sets per character with independent scores.",
   },
-  {
-    title: "Plan endgame teams",
-    description: "Use your tracked roster to build Matrix teams and spot shared weapon conflicts.",
-  },
 ];
 
 /** Introduces the tracker before the first visit. */
@@ -509,7 +494,7 @@ function WelcomeScreen({ onStart }: { onStart: () => void }) {
             Wuthering Waves Tracker
           </h1>
           <p className="text-sm leading-6 text-app-muted-subtle">
-            Set up local tracking for builds, weapons, echo stats, and Matrix teams.
+            Track your builds, weapons, and echo stats in this browser.
           </p>
         </div>
 

@@ -1,19 +1,4 @@
-import {
-  MATRIX_DOUBLE_USE_CHARACTER_IDS,
-  MATRIX_DOUBLE_USE_CHARACTER_NAMES,
-} from "../constants";
 import type { ApiWeapon, TrackedCharacter, WeaponInventoryItem } from "../types";
-
-export function getMatrixCharacterMaxUses(character: TrackedCharacter) {
-  if (
-    MATRIX_DOUBLE_USE_CHARACTER_IDS.has(character.characterId) ||
-    MATRIX_DOUBLE_USE_CHARACTER_NAMES.has(character.characterName.toLowerCase())
-  ) {
-    return 2;
-  }
-
-  return 1;
-}
 
 export function getInventoryCount(
   inventory: WeaponInventoryItem[],

@@ -533,7 +533,7 @@ describe("JSON imports and exports", () => {
     });
     vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => undefined);
     const { data } = makeDocument();
-    exportTrackerData(data.characters, data.weaponInventory, data.matrixTeams, data.preferences);
+    exportTrackerData(data);
     expect(link.click).toHaveBeenCalledOnce();
     expect(link.download).toMatch(/^wuwa-tracker-\d{4}-\d{2}-\d{2}\.json$/);
     expect(exported).toBeInstanceOf(Blob);

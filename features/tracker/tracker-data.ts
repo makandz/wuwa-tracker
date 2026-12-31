@@ -12,7 +12,7 @@ import type {
 type TrackerData = TrackerDocument["data"];
 
 /**
- * Clears team slots that reference removed characters.
+ * Keeps legacy team references valid in unified v1 backups after deletion.
  * @param matrixTeams - The saved teams.
  * @param characters - The remaining tracked characters.
  * @returns The teams with valid character references.
@@ -176,22 +176,6 @@ export function clearTrackerData(currentData: TrackerData) {
     weaponInventory: [],
     matrixTeams: [],
     preferences: currentData.preferences,
-  };
-}
-
-/**
- * Replaces the saved team assignments.
- * @param currentData - The current tracker data.
- * @param matrixTeams - The updated teams.
- * @returns The updated tracker data.
- */
-export function updateMatrixTeamsData(
-  currentData: TrackerData,
-  matrixTeams: MatrixTeam[],
-) {
-  return {
-    ...currentData,
-    matrixTeams,
   };
 }
 

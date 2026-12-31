@@ -21,6 +21,10 @@ Character-wide roles, aggregate crit values, four-cost main-stat selection, and
 dashboard sorting/view preferences are not part of this format. The dashboard
 uses release order, placing unknown IDs first in descending ID order.
 
+Unified v1 still requires `matrixTeams` for compatibility with existing saves.
+New trackers start with an empty array. Preserve previous assignments on import,
+edits, and export, clearing references when a character is deleted.
+
 ## Legacy transition
 
 If both unified storage and its recovery copy are absent, startup reads

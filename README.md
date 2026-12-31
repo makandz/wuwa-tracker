@@ -9,7 +9,7 @@ A personal build tracker for Wuthering Waves. Keep track of the echoes you're st
 - Up to three named echo builds per character, each with its own progress and ER.
 - A quick echo checklist or detailed crit rolls and substats, with scores and farming estimates.
 - Assigned weapons, owned copies, and shared weapons.
-- Skills / Forte completion, build notes, and Matrix teams.
+- Skills / Forte completion and build notes.
 
 ## Your data
 

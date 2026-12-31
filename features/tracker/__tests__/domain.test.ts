@@ -4,14 +4,12 @@ import {
   buildCatalogCharacterLookup,
   buildCatalogWeaponLookup,
   buildWeaponInventoryCountMap,
-  getMatrixCharacterMaxUses,
   getOwnedWeaponsByType,
   getWeaponInventoryGroups,
 } from "../domain";
 import type {
   ApiCharacter,
   ApiWeapon,
-  TrackedCharacter,
   WeaponInventoryItem,
 } from "../types";
 
@@ -91,20 +89,6 @@ describe("domain lookup helpers", () => {
     expect(groups.map((group) => group.name)).toEqual(["Rectifier", "Other"]);
     expect(groups[1].weapons[0]).toMatchObject({ Id: 999, Name: "Weapon 999" });
     expect(getWeaponInventoryGroups([], inventory).flatMap((group) => group.weapons)).toHaveLength(2);
-  });
-
-  test("allows Chisa to be used twice in Matrix teams", () => {
-    const chisa = {
-      characterId: 0,
-      characterName: "Chisa",
-    } as TrackedCharacter;
-    const rover = {
-      characterId: 101,
-      characterName: "Rover",
-    } as TrackedCharacter;
-
-    expect(getMatrixCharacterMaxUses(chisa)).toBe(2);
-    expect(getMatrixCharacterMaxUses(rover)).toBe(1);
   });
 
   test("builds catalog lookup maps keyed by API ids", () => {

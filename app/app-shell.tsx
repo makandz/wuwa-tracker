@@ -8,7 +8,6 @@ import { useTrackerData } from "@/features/tracker/tracker-provider";
 const navigation = [
   { href: "/", label: "Build Tracker", icon: "tracker" },
   { href: "/inventory", label: "Weapons", icon: "weapons" },
-  { href: "/matrix", label: "Matrix Planner", icon: "matrix" },
   { href: "/settings", label: "Settings", icon: "settings" },
 ] as const;
 
@@ -37,17 +36,6 @@ function NavigationIcon({ icon }: { icon: (typeof navigation)[number]["icon"] })
       <svg aria-hidden="true" {...common}>
         <path d="m4 20 5.5-5.5M14 4l6 6-8.5 4.5-2-2Z" />
         <path d="m7.5 16.5-2-2" />
-      </svg>
-    );
-  }
-
-  if (icon === "matrix") {
-    return (
-      <svg aria-hidden="true" {...common}>
-        <circle cx="6" cy="7" r="2.5" />
-        <circle cx="18" cy="7" r="2.5" />
-        <circle cx="12" cy="18" r="2.5" />
-        <path d="m8.3 8.3 2.6 7.2M15.7 8.3l-2.6 7.2M8.5 7h7" />
       </svg>
     );
   }

@@ -1,5 +1,5 @@
 import { getTrackedCharacterRouteSegment } from "./domain";
-import type { MatrixTeam, TrackedCharacter, WeaponInventoryItem } from "./types";
+import type { TrackedCharacter, WeaponInventoryItem } from "./types";
 
 export function getCharacterHref(
   character: TrackedCharacter,
@@ -13,11 +13,6 @@ export function getCharacterHref(
 export function hasTrackerData(
   characters: TrackedCharacter[],
   weaponInventory: WeaponInventoryItem[],
-  matrixTeams: MatrixTeam[],
 ) {
-  return (
-    characters.length > 0 ||
-    weaponInventory.length > 0 ||
-    matrixTeams.some((team) => team.slots.some(Boolean))
-  );
+  return characters.length > 0 || weaponInventory.length > 0;
 }

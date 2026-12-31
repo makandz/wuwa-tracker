@@ -1,9 +1,4 @@
-import type { MatrixTeam, TrackedCharacter, WeaponInventoryItem } from "../types";
-import {
-  createTrackerDocument,
-  DEFAULT_TRACKER_PREFERENCES,
-  type TrackerPreferences,
-} from "./documents";
+import { createTrackerDocument, type TrackerData } from "./documents";
 
 export {
   createTrackerDocument,
@@ -30,26 +25,10 @@ export type { ReadTrackerDocumentResult, TrackerStorageStatus } from "./recovery
 
 /**
  * Downloads a complete validated unified save as JSON.
- * @param characters - The tracked character builds.
- * @param weaponInventory - The owned weapon counts.
- * @param matrixTeams - The saved teams.
- * @param preferences - The tracker preferences.
- * @param revision - The exported document revision.
+ * @param data - The full save, including fields retained for compatibility.
  */
-export function exportTrackerData(
-  characters: TrackedCharacter[],
-  weaponInventory: WeaponInventoryItem[],
-  matrixTeams: MatrixTeam[],
-  preferences: TrackerPreferences = DEFAULT_TRACKER_PREFERENCES,
-  revision = 1,
-) {
-  const document = createTrackerDocument({
-    characters,
-    weaponInventory,
-    matrixTeams,
-    preferences,
-    revision,
-  });
+export function exportTrackerData(data: TrackerData) {
+  const document = createTrackerDocument(data);
   const blob = new Blob([JSON.stringify(document, null, 2)], {
     type: "application/json",
   });

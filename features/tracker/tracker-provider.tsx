@@ -14,7 +14,6 @@ import { useCatalog } from "./use-catalog";
 import { usePersistedTrackerState } from "./use-persisted-tracker-state";
 import type {
   Catalog,
-  MatrixTeam,
   TrackedCharacter,
   WeaponInventoryItem,
 } from "./types";
@@ -23,7 +22,6 @@ type TrackerContextValue = {
   catalog: Catalog;
   characters: TrackedCharacter[];
   weaponInventory: WeaponInventoryItem[];
-  matrixTeams: MatrixTeam[];
   welcomeSeen: boolean;
   backupNoticeAcknowledgedAt: number;
   createCharacter: (character: TrackedCharacter) => void;
@@ -32,7 +30,7 @@ type TrackerContextValue = {
   setWeaponCount: (weaponId: number, count: number) => void;
   replaceAllData: (data: ParsedImportedTrackerData) => void;
   clearTrackerData: () => void;
-  updateMatrixTeams: (teams: MatrixTeam[]) => void;
+  exportBackup: () => void;
   updatePreferences: (preferences: Partial<TrackerPreferences>) => void;
   storageLoaded: boolean;
   storageStatus: TrackerStorageStatus;
@@ -54,7 +52,6 @@ export function TrackerProvider({ children }: { children: ReactNode }) {
   const {
     characters,
     weaponInventory,
-    matrixTeams,
     welcomeSeen,
     backupNoticeAcknowledgedAt,
     createCharacter,
@@ -63,7 +60,7 @@ export function TrackerProvider({ children }: { children: ReactNode }) {
     setWeaponCount,
     replaceAllData,
     clearTrackerData,
-    updateMatrixTeams,
+    exportBackup,
     updatePreferences,
     storageLoaded,
     storageStatus,
@@ -74,7 +71,6 @@ export function TrackerProvider({ children }: { children: ReactNode }) {
     catalog,
     characters,
     weaponInventory,
-    matrixTeams,
     welcomeSeen,
     backupNoticeAcknowledgedAt,
     createCharacter,
@@ -83,7 +79,7 @@ export function TrackerProvider({ children }: { children: ReactNode }) {
     setWeaponCount,
     replaceAllData,
     clearTrackerData,
-    updateMatrixTeams,
+    exportBackup,
     updatePreferences,
     storageLoaded,
     storageStatus,
