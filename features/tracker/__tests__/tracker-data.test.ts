@@ -10,7 +10,6 @@ import {
   replaceAllTrackerData,
   setWeaponCountData,
   updateCharacterData,
-  updateMatrixTeamsData,
   updatePreferencesData,
 } from "../tracker-data";
 import type {
@@ -190,21 +189,12 @@ describe("tracker data helpers", () => {
     });
   });
 
-  test("updates matrix teams and preferences", () => {
+  test("updates preferences while preserving legacy team data", () => {
     const data = makeTrackerData();
-    const matrixTeams: MatrixTeam[] = [
-      {
-        id: "team-2",
-        slots: [null, "char-1", null],
-      },
-    ];
+    const updated = updatePreferencesData(data, { welcomeSeen: true });
 
-    expect(updateMatrixTeamsData(data, matrixTeams).matrixTeams).toBe(matrixTeams);
-    expect(
-      updatePreferencesData(data, {
-        welcomeSeen: true,
-      }).preferences,
-    ).toEqual({
+    expect(updated.matrixTeams).toEqual(data.matrixTeams);
+    expect(updated.preferences).toEqual({
       ...DEFAULT_TRACKER_PREFERENCES,
       welcomeSeen: true,
     });

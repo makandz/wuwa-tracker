@@ -6,7 +6,6 @@ export const STORAGE_KEY = "wuwa-tracker.characters.v1";
 export const INVENTORY_STORAGE_KEY = "wuwa-tracker.weapon-inventory.v1";
 export const DASHBOARD_SORT_STORAGE_KEY = "wuwa-tracker.dashboard-sort.v1";
 export const DASHBOARD_VIEW_STORAGE_KEY = "wuwa-tracker.dashboard-view.v1";
-export const MATRIX_STORAGE_KEY = "wuwa-tracker.matrix-teams.v1";
 export const WELCOME_SEEN_STORAGE_KEY = "wuwa-tracker.welcome-seen.v1";
 export const BACKUP_NOTICE_ACKNOWLEDGED_AT_STORAGE_KEY =
   "wuwa-tracker.backup-notice-acknowledged-at.v1";
@@ -19,16 +18,6 @@ export const PRYDWEN_CHARACTER_BASE_URL =
   "https://www.prydwen.gg/wuthering-waves/characters";
 export const PRYDWEN_CHARACTER_SLUG_OVERRIDES: Record<string, string> = {};
 export const TETHYS_CHARACTER_BASE_URL = "https://tethys.gg/resonators";
-// Prefer IDs when Matrix vigor data is available; names should be lowercase.
-export const MATRIX_DOUBLE_USE_CHARACTER_IDS = new Set<number>([]);
-export const MATRIX_DOUBLE_USE_CHARACTER_NAMES = new Set<string>([
-  "baizhi",
-  "buling",
-  "chisa",
-  "mornye",
-  "shorekeeper",
-  "verina",
-]);
 
 export const STANDARD_FIVE_STAR_WEAPONS = new Set([
   "abyss surges",
